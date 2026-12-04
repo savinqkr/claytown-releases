@@ -1,0 +1,27 @@
+Claytown
+Copyright (c) 2026 savinqkr. All rights reserved.
+
+Claytown — its source code, the app built from it, the clay scene, the
+characters (including the pebble mascot), icons, images and text — belongs to
+savinqkr.
+
+You may download the Claytown app from the official release page
+(https://github.com/savinqkr/claytown-releases) or the official Homebrew tap
+and use it free of charge, for personal or work purposes.
+
+Without written permission from the copyright holder you may not:
+
+  - redistribute, re-host, sell, rent or sublicense the app or any part of it;
+  - copy, modify, or make derivative works of the source code, the artwork or
+    the name and logo;
+  - remove or change this notice.
+
+Third-party components shipped inside the app (for example three.js, Electron
+and, where installed, the Claude Agent SDK) remain under their own licences
+and terms; this notice does not change them.
+
+THE APP IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER
+BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE OF
+THE APP.
