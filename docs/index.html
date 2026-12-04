@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claytown — AI 에이전트가 일하는 클레이 마을</title>
+<meta name="description" content="터미널 여러 개에 흩어진 Claude Code 세션을 클레이 섬 마을 한 화면에서 보고, 말을 걸고, 일을 맡기는 macOS 앱.">
+<meta property="og:title" content="Claytown — AI 에이전트가 일하는 클레이 마을">
+<meta property="og:description" content="Claude Code 세션을 클레이 섬 마을 한 화면에서 보고, 말을 걸고, 일을 맡기는 macOS 앱.">
+<meta property="og:image" content="https://savinqkr.github.io/claytown-releases/images/village.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #EEF2F8;
+    --panel: #FFFFFF;
+    --soft: #F0F2F6;
+    --border: #E3E6EC;
+    --ink: #1E2230;
+    --ink2: #3A4152;
+    --muted: #5A6275;
+    --main: #6660A9;
+    --main-hover: #56509A;
+    --main-soft: #EDECF6;
+    --main-ink: #454083;
+    --code-bg: #1E2230;
+    --code-ink: #E8EAF2;
+    --shadow: 30, 34, 48;
+    --working: #2F6FDB;
+    --ask: #EF9A3C;
+    --review: #3F7D6B;
+    --rest: #9AA1B2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #17171A;
+      --panel: #222226;
+      --soft: #2A2A2F;
+      --border: #34343A;
+      --ink: #F1F1F4;
+      --ink2: #D2D3DA;
+      --muted: #A3A6B3;
+      --main: #8F89D6;
+      --main-hover: #A39EE2;
+      --main-soft: #2C2A44;
+      --main-ink: #C9C5F3;
+      --code-bg: #101012;
+      --code-ink: #E4E4E7;
+      --shadow: 0, 0, 0;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--main-ink); }
+  img { display: block; max-width: 100%; height: auto; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+
+  /* ------------------------------------------------------------- header */
+  header { position: sticky; top: 0; z-index: 10; padding: 12px 0; background: color-mix(in srgb, var(--bg) 78%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+  .bar { display: flex; align-items: center; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 18px; font-weight: 800; text-decoration: none; }
+  .brand img { width: 30px; }
+  nav { display: flex; gap: 4px; margin-left: auto; }
+  nav a { padding: 7px 12px; border-radius: 999px; color: var(--ink2); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+  nav a:hover { background: var(--panel); }
+  nav a.cta { background: var(--main); color: #fff; }
+  nav a.cta:hover { background: var(--main-hover); }
+  @media (max-width: 620px) { nav a:not(.cta) { display: none; } }
+
+  /* --------------------------------------------------------------- hero */
+  .hero { padding: 56px 0 28px; text-align: center; }
+  .hero-pebble { width: 108px; margin: 0 auto 18px; animation: bob 3.6s ease-in-out infinite; filter: drop-shadow(0 14px 18px rgba(var(--shadow), 0.16)); }
+  @keyframes bob { 50% { transform: translateY(-9px); } }
+  @media (prefers-reduced-motion: reduce) { .hero-pebble { animation: none; } html { scroll-behavior: auto; } }
+  .tag { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border-radius: 999px; background: var(--main-soft); color: var(--main-ink); font-size: 13.5px; font-weight: 700; }
+  h1 { margin: 0 auto 16px; max-width: 760px; font-size: clamp(31px, 5.4vw, 52px); font-weight: 800; line-height: 1.22; letter-spacing: -0.02em; }
+  h1 em { color: var(--main); font-style: normal; }
+  .lead { margin: 0 auto 28px; max-width: 620px; color: var(--muted); font-size: clamp(16px, 2.1vw, 18.5px); }
+
+  .cmd { display: flex; align-items: center; gap: 10px; width: min(560px, 100%); margin: 0 auto; padding: 8px 8px 8px 18px; border-radius: 16px; background: var(--code-bg); color: var(--code-ink); box-shadow: 0 14px 34px rgba(var(--shadow), 0.18); }
+  .cmd code { flex: 1; min-width: 0; overflow-x: auto; font-size: 14.5px; text-align: left; white-space: nowrap; scrollbar-width: none; }
+  .cmd code::-webkit-scrollbar { display: none; }
+  .cmd code::before { content: '$ '; opacity: 0.45; }
+  .copy { flex: none; padding: 8px 14px; border: 0; border-radius: 11px; background: var(--main); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
+  .copy:hover { background: var(--main-hover); }
+  .copy:focus-visible, a:focus-visible { outline: 3px solid color-mix(in srgb, var(--main) 55%, transparent); outline-offset: 2px; }
+  .sub { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .sub a { font-weight: 700; }
+
+  .shot { margin: 44px auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: var(--panel); box-shadow: 0 30px 70px rgba(var(--shadow), 0.2); }
+
+  /* ------------------------------------------------------------ section */
+  section { padding: 72px 0 0; }
+  h2 { margin: 0 0 10px; font-size: clamp(25px, 3.6vw, 34px); font-weight: 800; line-height: 1.3; letter-spacing: -0.015em; }
+  .intro { margin: 0 0 30px; max-width: 640px; color: var(--muted); font-size: 17px; }
+  .center { text-align: center; }
+  .center .intro { margin-inline: auto; }
+
+  .states { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .state { padding: 18px; border-radius: 18px; background: var(--panel); text-align: left; }
+  .state i { display: block; width: 12px; height: 12px; margin-bottom: 12px; border-radius: 50%; background: var(--c); }
+  .state b { display: block; font-size: 16.5px; }
+  .state span { color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 780px) { .states { grid-template-columns: repeat(2, 1fr); } }
+
+  .feature { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: center; }
+  .feature.flip .feature-text { order: 2; }
+  .feature h2 { font-size: clamp(23px, 3vw, 29px); }
+  .feature ul { margin: 16px 0 0; padding: 0; list-style: none; }
+  .feature li { position: relative; margin-top: 11px; padding-left: 22px; color: var(--ink2); }
+  .feature li::before { content: ''; position: absolute; left: 3px; top: 0.62em; width: 8px; height: 8px; border-radius: 50%; background: var(--main); }
+  .feature li b { color: var(--ink); }
+  .feature .shot { margin: 0; box-shadow: 0 20px 48px rgba(var(--shadow), 0.16); }
+  kbd { padding: 1px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); font: inherit; font-size: 13px; font-weight: 700; }
+  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; gap: 22px; } .feature.flip .feature-text { order: 0; } }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: step; }
+  .step, .card, .state, .feature > * { min-width: 0; }
+  .step { padding: 22px; border-radius: 20px; background: var(--panel); counter-increment: step; }
+  .step::before { content: counter(step); display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 50%; background: var(--main-soft); color: var(--main-ink); font-weight: 800; }
+  .step > b { display: block; margin-bottom: 4px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .step pre { margin: 12px 0 0; padding: 10px 12px; overflow-x: auto; border-radius: 11px; background: var(--code-bg); color: var(--code-ink); font-size: 13px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card { padding: 22px; border-radius: 20px; background: var(--panel); }
+  .card > b { display: block; margin-bottom: 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .card p + p { margin-top: 8px; }
+  .card code { padding: 1px 6px; border-radius: 6px; background: var(--soft); font-size: 13.5px; }
+  .card pre code { padding: 0; background: none; font-size: inherit; }
+  .card pre { margin: 12px 0 0; padding: 10px 12px; overflow-x: auto; border-radius: 11px; background: var(--code-bg); color: var(--code-ink); font-size: 13px; }
+  @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
+
+  details { margin-top: 10px; padding: 16px 20px; border-radius: 16px; background: var(--panel); }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+
+  .last { margin: 80px 0 0; padding: 48px 24px; border-radius: 28px; background: var(--main-soft); text-align: center; }
+  .last h2 { margin-bottom: 20px; }
+
+  footer { padding: 36px 0 44px; color: var(--muted); font-size: 13.5px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="images/pebble.png" alt="">Claytown</a>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#install">설치</a>
+      <a href="#faq">자주 묻는 것</a>
+      <a class="cta" href="https://github.com/savinqkr/claytown-releases/releases/latest">내려받기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <img class="hero-pebble" src="images/pebble.png" alt="Claytown 캐릭터">
+    <div><span class="tag">macOS 앱 · 무료 <span id="version"></span></span></div>
+    <h1>AI 에이전트가 일하는<br><em>클레이 마을</em></h1>
+    <p class="lead">터미널 여러 개에 흩어진 Claude Code 세션을 한 화면에서 봅니다. 누가 일하는 중이고, 누가 내 확인을 기다리는지 마을의 캐릭터로 보여요.</p>
+    <div class="cmd">
+      <code>brew install --cask savinqkr/tap/claytown</code>
+      <button class="copy" type="button" data-copy="brew install --cask savinqkr/tap/claytown">복사</button>
+    </div>
+    <p class="sub">Apple 실리콘 Mac · macOS 12 이상 · <a href="https://github.com/savinqkr/claytown-releases/releases/latest">zip으로 직접 받기</a></p>
+    <div class="shot"><img src="images/village.png" width="1700" height="1063" alt="섬 마을에 건물 세 채가 있고, 오른쪽 목록에 에이전트 여섯 명의 상태가 보이는 Claytown 화면"></div>
+  </div>
+
+  <section class="wrap center">
+    <h2>상태가 자리로 보여요</h2>
+    <p class="intro">프로젝트 폴더마다 건물의 한 층이 생기고, 그 폴더에서 일하는 세션이 캐릭터가 되어 엘리베이터에서 내립니다.</p>
+    <div class="states">
+      <div class="state" style="--c: var(--working)"><i></i><b>작업 중</b><span>업무존 책상에서 일해요. 지금 읽고 고치는 파일이 말풍선으로 떠요.</span></div>
+      <div class="state" style="--c: var(--ask)"><i></i><b>확인 필요</b><span>권한 요청이나 질문이 있으면 결재 데스크 앞에서 기다려요.</span></div>
+      <div class="state" style="--c: var(--review)"><i></i><b>검토 대기</b><span>일을 끝내면 보고서를 들고 검토 줄에 서요.</span></div>
+      <div class="state" style="--c: var(--rest)"><i></i><b>휴식</b><span>할 일이 없으면 라운지 소파나 테라스에서 쉬어요.</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="feature">
+      <div class="feature-text">
+        <h2>건물 안을 들여다보기</h2>
+        <ul>
+          <li><b>층마다 프로젝트 하나.</b> 업무존, 회의존, 탕비, 라운지, 결재 데스크, 테라스, 엘리베이터가 있어요.</li>
+          <li><b>놓치지 않게 알려 줘요.</b> 확인이 필요하거나 일이 끝나면 알림이 뜨고, Dock 아이콘에 안 읽은 수가 표시돼요.</li>
+          <li><b>창을 닫아도 지켜봐요.</b> 앱은 메뉴바에 남아 있어요.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/floor.png" width="1700" height="1063" loading="lazy" alt="2층짜리 건물의 단면. 각 층에 업무존, 회의존, 라운지, 결재 데스크, 테라스가 있고 캐릭터들이 일하고 있다"></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="feature flip">
+      <div class="feature-text">
+        <h2>책상에서 일 시키기</h2>
+        <ul>
+          <li><b>에이전트 고용.</b> 마을 안에서 바로 새 세션을 시작해 일을 맡겨요.</li>
+          <li><b>대화.</b> 보고받고, 질문에 답하고, 권한 요청을 허락하거나 거절해요.</li>
+          <li><b>검토와 커밋.</b> 끝낸 일의 보고와 바뀐 내용을 보고 그 자리에서 커밋해요.</li>
+          <li><b>변경 사항</b> <kbd>⇧⌘D</kbd> · <b>파일</b> <kbd>⇧⌘F</kbd>. 커밋하지 않은 변경과 프로젝트 파일을 바로 봐요.</li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/desk.png" width="1700" height="1063" loading="lazy" alt="왼쪽에 세션 목록, 가운데에 에이전트와의 대화와 작업 보고, 오른쪽에 변경 사항 diff가 보이는 책상 화면"></div>
+    </div>
+  </section>
+
+  <section class="wrap center" id="install">
+    <h2>설치하고 시작하기</h2>
+    <p class="intro">Homebrew 명령 한 줄이면 됩니다.</p>
+    <div class="steps" style="text-align: left">
+      <div class="step"><b>설치</b><p>터미널에 붙여넣으세요.</p><pre><code>brew install --cask savinqkr/tap/claytown</code></pre></div>
+      <div class="step"><b>Claude Code와 연결</b><p>앱을 처음 열면 한 번 물어봐요. <b>연결하기</b>를 누르면 끝이에요. 메뉴에서 언제든 해제할 수 있어요.</p></div>
+      <div class="step"><b>평소처럼 일하기</b><p>터미널에서 <code>claude</code>를 시작하면 그 세션이 캐릭터가 되어 마을에 나타나요.</p></div>
+    </div>
+    <div class="cards" style="margin-top: 14px; text-align: left">
+      <div class="card">
+        <b>Homebrew 없이 설치</b>
+        <p><a href="https://github.com/savinqkr/claytown-releases/releases/latest">내려받기 페이지</a>에서 zip을 받아 <code>Claytown.app</code>을 응용 프로그램 폴더에 넣으세요.</p>
+        <p>서명이 없는 앱이라 처음 열 때 macOS가 막을 수 있어요. 그때는 시스템 설정 → 개인정보 보호 및 보안 → <b>그래도 열기</b>.</p>
+      </div>
+      <div class="card">
+        <b>업데이트와 삭제</b>
+        <p>새 버전이 나오면 앱이 알려 줘요.</p>
+        <pre><code>brew upgrade --cask claytown</code></pre>
+        <pre><code>brew uninstall --cask claytown</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="faq">
+    <h2 class="center">자주 묻는 것</h2>
+    <details><summary>내 코드나 대화가 밖으로 나가나요?</summary><p>Claytown은 내 컴퓨터(127.0.0.1) 안에서만 돕니다. 코드나 대화 내용을 어디로 보내지 않아요. 밖으로 나가는 요청은 세 가지뿐입니다: 새 버전 번호 확인, 화면 글꼴 받기(Google Fonts), 날씨를 켰을 때 날씨 받기(Open-Meteo). 에이전트 자체는 Claude Code가 돌리므로 그 부분은 Claude Code의 방식을 따릅니다.</p></details>
+    <details><summary>Claude Code 연결은 무엇을 바꾸나요?</summary><p>Claude Code 설정 파일(~/.claude/settings.json)에 hooks를 추가합니다. 기존 설정은 먼저 백업하고, Claude Code의 동작을 막지 않도록 짧은 제한 시간과 실패 무시로 걸어 둡니다. Claytown이 꺼져 있어도 Claude Code는 평소대로 동작해요.</p></details>
+    <details><summary>Claude Code가 꼭 있어야 하나요?</summary><p>실제 에이전트를 보려면 필요합니다. Claude Code는 따로 설치하고 로그인해 두세요.</p></details>
+    <details><summary>Intel Mac, Windows, Linux에서도 되나요?</summary><p>아직은 Apple 실리콘 Mac만 지원합니다.</p></details>
+    <details><summary>왜 처음 열 때 macOS가 경고하나요?</summary><p>유료 Apple 개발자 서명 없이 배포하는 앱이라서 그렇습니다. Homebrew로 설치하면 바로 열리고, zip으로 받았다면 시스템 설정 → 개인정보 보호 및 보안에서 <b>그래도 열기</b>를 한 번 눌러 주세요.</p></details>
+    <details><summary>앱 크기가 왜 큰가요?</summary><p>에이전트를 고용할 때 쓰는 Claude Code 프로그램이 앱 안에 들어 있어서, 내려받는 파일이 약 290MB입니다.</p></details>
+  </section>
+
+  <div class="wrap">
+    <div class="last">
+      <h2>마을 열어 보기</h2>
+      <div class="cmd">
+        <code>brew install --cask savinqkr/tap/claytown</code>
+        <button class="copy" type="button" data-copy="brew install --cask savinqkr/tap/claytown">복사</button>
+      </div>
+      <p class="sub"><a href="https://github.com/savinqkr/claytown-releases/releases/latest">zip으로 직접 받기</a></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Claytown · 화면 속 에이전트와 프로젝트 이름은 데모용 가짜 데이터입니다 · <a href="https://github.com/savinqkr/claytown-releases">GitHub</a></div>
+</footer>
+
+<script>
+  // Copy buttons.
+  for (const button of document.querySelectorAll('.copy')) {
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        button.textContent = '복사됨';
+      } catch {
+        button.textContent = '직접 복사해 주세요';
+      }
+      setTimeout(() => { button.textContent = '복사'; }, 1600);
+    });
+  }
+  // The newest version, read from the releases; the page works without it.
+  fetch('https://api.github.com/repos/savinqkr/claytown-releases/releases/latest')
+    .then((res) => (res.ok ? res.json() : null))
+    .then((latest) => {
+      const tag = String(latest?.tag_name || '');
+      if (/^v\d+(\.\d+){1,2}$/.test(tag)) document.getElementById('version').textContent = `· ${tag}`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>

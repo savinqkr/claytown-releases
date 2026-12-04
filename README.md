@@ -4,7 +4,7 @@
 
 터미널 여러 개에 흩어진 Claude Code 세션을 한 화면에서 본다. 누가 일하는 중이고, 누가 내 확인을 기다리고, 누가 일을 끝냈는지가 마을의 캐릭터로 보인다.
 
-![마을](images/village.png)
+![마을](docs/images/village.png)
 
 ## 설치 (macOS, Apple 실리콘)
 
@@ -27,7 +27,7 @@ Homebrew 없이 설치하려면 [Releases](https://github.com/savinqkr/claytown-
 - **지금 하는 일이 말풍선으로 뜬다.** 어떤 파일을 읽고 고치는지, 어떤 명령을 돌리는지.
 - **놓치지 않게 알려 준다.** 확인이 필요하거나 일이 끝나면 알림이 뜨고, Dock 아이콘에 안 읽은 수가 표시된다.
 
-![층](images/floor.png)
+![층](docs/images/floor.png)
 
 ### 책상에서 일 시키기
 
@@ -37,7 +37,7 @@ Homebrew 없이 설치하려면 [Releases](https://github.com/savinqkr/claytown-
 - **변경 사항** (⇧⌘D): 그 세션 폴더의 커밋하지 않은 변경(diff)을 언제든 본다.
 - **파일** (⇧⌘F): 그 세션의 폴더를 둘러보고 파일을 읽는다.
 
-![책상](images/desk.png)
+![책상](docs/images/desk.png)
 
 ### 마을 꾸미기
 
