@@ -259,8 +259,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; }
 .state:hover .who { transform: translateY(-6px) rotate(-3deg); }
 .state .head { margin-bottom: 10px; }
 .cutout { position: relative; }
-.cutout > img:not(.cut-gull) { width: 100%; filter: drop-shadow(0 24px 30px rgba(var(--shadow), 0.14)); }
-.cut-gull { position: absolute; z-index: 1; top: -10px; right: 6%; width: 110px; animation: glide 6s ease-in-out infinite; }
+.cutout > img { width: 100%; filter: drop-shadow(0 24px 30px rgba(var(--shadow), 0.14)); }
 .shot-wrap { position: relative; padding-left: 64px; }
 .peek { position: absolute; z-index: 2; left: 0; bottom: 0; height: 150px; filter: drop-shadow(0 10px 12px rgba(var(--shadow), 0.18)); }
 .step-dog { position: absolute; top: -52px; right: 18px; width: 92px; }
@@ -486,7 +485,7 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v4H3zM7 13h10M9 17h6"></path></svg></span><span><b>메뉴 막대</b>창을 닫아도 Claytown은 메뉴 막대에서 계속 실행돼요.</span></li>
         </ul>
       </div>
-      <div class="cutout"><img loading="lazy" class="cut-gull" src="images/gull.webp" alt="" aria-hidden="true"><img src="images/floors.webp" width="960" height="993" loading="lazy" alt="프로젝트별로 나뉜 4층 건물에서 캐릭터들이 일하거나 쉬는 모습"></div>
+      <div class="cutout"><img src="images/floors.webp" width="960" height="993" loading="lazy" alt="프로젝트별로 나뉜 4층 건물에서 캐릭터들이 일하거나 쉬는 모습"></div>
     </div>
   </section>
 
@@ -545,7 +544,10 @@ brew upgrade --cask claytown</code></pre>
   </section>
 
   <section class="wrap" id="faq">
-    <h2 class="center">FAQ</h2>
+    <div class="center">
+      <h2>FAQ</h2>
+      <p class="intro">지원 환경, 보안 경고, 데이터 처리 방식이 궁금하다면 아래 질문을 펼쳐 보세요.</p>
+    </div>
     <div class="faq">
       <div>
         <details><summary>어떤 Mac에서 사용할 수 있나요?</summary><p>Apple Silicon을 탑재한 Mac에서 사용할 수 있어요. macOS 12 이상이 필요해요. Intel Mac, Windows, Linux는 현재 지원하지 않아요.</p></details>
