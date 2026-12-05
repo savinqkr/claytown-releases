@@ -249,8 +249,8 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; }
 .cutout { position: relative; }
 .cutout > img:not(.cut-gull) { width: 100%; filter: drop-shadow(0 24px 30px rgba(var(--shadow), 0.14)); }
 .cut-gull { position: absolute; z-index: 1; top: -10px; right: 6%; width: 110px; animation: glide 6s ease-in-out infinite; }
-.shot-wrap { position: relative; }
-.peek { position: absolute; z-index: 2; left: -26px; bottom: -34px; height: 150px; filter: drop-shadow(0 10px 12px rgba(var(--shadow), 0.18)); }
+.shot-wrap { position: relative; padding-left: 64px; }
+.peek { position: absolute; z-index: 2; left: 0; bottom: 0; height: 150px; filter: drop-shadow(0 10px 12px rgba(var(--shadow), 0.18)); }
 .step-dog { position: absolute; top: -52px; right: 18px; width: 92px; }
 .card { position: relative; }
 .card-gulls { position: absolute; top: -50px; right: 20px; width: 120px; }
@@ -260,7 +260,7 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; }
 .ls-me { position: absolute; left: 6px; bottom: -8px; height: 92px; animation: hop 2.4s ease-in-out infinite; }
 .ls-dog { position: absolute; left: 70px; bottom: -10px; width: 64px; }
 .ls-gull { position: absolute; right: -40px; top: 0; width: 96px; animation: glide 6s ease-in-out infinite; }
-@media (max-width: 900px) { .states { row-gap: 84px; } .peek { height: 110px; left: -8px; } }
+@media (max-width: 900px) { .states { row-gap: 84px; } .peek { height: 110px; left: 0; } .shot-wrap { padding-left: 44px; } }
 @media (max-width: 600px) {
   .cmd { flex-wrap: wrap; padding: 12px; }
   .cmd code, .mini code { white-space: normal; overflow-wrap: anywhere; }
