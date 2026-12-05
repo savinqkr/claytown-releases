@@ -114,8 +114,10 @@ brew install --cask savinqkr/tap/claytown
 새 버전이 나오면 앱이 알려 줘요.
 
 ```bash
-brew upgrade --cask claytown
+brew update && brew upgrade --cask claytown
 ```
+
+`brew update`가 tap의 새 버전 정보를 먼저 받아 와요. 이걸 빼면 새 버전이 나온 직후에는 "이미 최신"이라고 나올 수 있어요.
 
 zip으로 설치했다면 새 zip을 받아 앱을 바꿔 넣어 주세요.
 
