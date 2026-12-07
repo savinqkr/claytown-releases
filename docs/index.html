@@ -429,7 +429,7 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
     <div class="wrap hero">
       <img class="sky-gull g1" src="images/gull.webp" alt="" aria-hidden="true">
       <img class="sky-gull g2" src="images/gull.webp" alt="" aria-hidden="true">
-      <div><span class="tag"><span class="new">무료</span>macOS 앱 <span id="version"></span></span></div>
+      <div><span class="tag"><span class="new">무료</span>macOS 앱<span id="version"> · v0.5.0</span></span></div>
       <h1>Claude Code 세션이 모이는 <em>작은 마을</em></h1>
       <p class="lead">여러 터미널에서 시작한 세션이 캐릭터로 나타나요. 작업 중인 세션과 내 답을 기다리는 세션을 한 화면에서 확인하세요.</p>
       <div class="actions">
@@ -618,7 +618,7 @@ brew upgrade --cask claytown</code></pre><button class="copy" type="button" aria
       const tag = String(latest?.tag_name || '');
       const zip = latest?.assets?.find(({ name }) => /^Claytown-[\d.]+-arm64-mac\.zip$/.test(name));
       if (zip) document.getElementById('zip-download').href = zip.browser_download_url;
-      if (/^v\d+(\.\d+){1,2}$/.test(tag)) document.getElementById('version').textContent = `· ${tag}`;
+      if (/^v\d+(\.\d+){1,2}$/.test(tag)) document.getElementById('version').textContent = ` · ${tag}`;
     })
     .catch(() => {});
 </script>
