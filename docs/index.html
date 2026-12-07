@@ -114,8 +114,12 @@ h1 em::after { content: ''; position: absolute; left: -1%; right: -1%; bottom: 0
 .cmd code { flex: 1; min-width: 0; overflow-x: auto; font-size: 14.5px; text-align: left; white-space: nowrap; scrollbar-width: none; }
 .cmd code::-webkit-scrollbar { display: none; }
 .cmd code::before { content: '$ '; color: #8E88D4; }
-.copy { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px; border: 0; border-radius: 12px; background: var(--main); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-.copy:hover { background: var(--main-hover); }
+.copy { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,0.08); color: var(--code-ink); cursor: pointer; transition: background 0.15s, color 0.15s; }
+.copy:hover { background: rgba(255,255,255,0.18); color: #fff; }
+.copy:focus-visible { outline: 2px solid #8E88D4; outline-offset: 2px; }
+.copy .i-done, .copy.is-done .i-copy { display: none; }
+.copy.is-done .i-done { display: block; }
+.copy.is-done { color: #8FD6B2; }
 .btn-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 15px 20px; border-radius: 18px; background: var(--panel); color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 22px rgba(var(--shadow), 0.08); }
 .btn-ghost:hover { color: var(--main-ink); }
 .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin: 18px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
@@ -187,7 +191,7 @@ kbd { padding: 1px 7px; border: 1px solid var(--border); border-bottom-width: 2p
 .step p code { padding: 1px 6px; border-radius: 6px; background: var(--soft); color: var(--ink); font-size: 13.5px; }
 .mini { display: flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 6px 6px 12px; border-radius: 12px; background: var(--code-bg); color: var(--code-ink); }
 .mini code { flex: 1; min-width: 0; padding: 0; background: none; color: inherit; font-size: 13px; white-space: nowrap; }
-.mini .copy { padding: 6px 10px; border-radius: 9px; font-size: 12.5px; }
+.mini .copy { width: 32px; height: 32px; border-radius: 9px; }
 @media (max-width: 900px) { .steps { grid-template-columns: 1fr; } .steps::before { display: none; } }
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; text-align: left; }
@@ -200,11 +204,15 @@ kbd { padding: 1px 7px; border: 1px solid var(--border); border-bottom-width: 2p
 .card pre { margin: 10px 0 0; padding: 10px 14px; overflow-x: auto; border-radius: 12px; background: var(--code-bg); color: var(--code-ink); font-size: 13px; }
 .card pre code { padding: 0; background: none; color: inherit; font-size: inherit; display: block; }
 .card h3 { margin: 18px 0 6px; font-size: 17px; line-height: 1.4; text-wrap: balance; }
-.card .copy { margin-top: 8px; }
+.card .code { position: relative; margin-top: 10px; }
+.card .code pre { margin: 0; padding-right: 54px; }
+.card .code .copy { position: absolute; top: 50%; right: 8px; translate: 0 -50%; width: 32px; height: 32px; border-radius: 9px; }
 .cmd, .mini { flex-wrap: wrap; }
+.cmd .copy-feedback, .mini .copy-feedback { order: 3; }
 .copy-feedback { flex-basis: 100%; font-size: 13px; text-align: left; }
 .copy-feedback:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .card .copy-feedback { display: block; margin-top: 4px; }
+.copy-feedback.is-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 #install-security { scroll-margin-top: 20px; }
 @media (max-width: 720px) { .cards { grid-template-columns: 1fr; } }
 
@@ -231,7 +239,6 @@ details code { padding: 1px 6px; border-radius: 6px; background: var(--soft); fo
 .last p { position: relative; margin: 0 0 26px; color: rgba(255,255,255,0.82); }
 .last .actions { position: relative; }
 .last .cmd { background: rgba(20, 18, 43, 0.55); box-shadow: none; }
-.last .copy { background: #fff; color: #454083; }
 .last .btn-ghost { background: rgba(255,255,255,0.14); color: #fff; box-shadow: none; }
 
 footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; }
@@ -273,11 +280,8 @@ footer { padding: 40px 0 48px; color: var(--muted); font-size: 13.5px; }
 .ls-gull { position: absolute; right: -40px; top: 0; width: 96px; animation: glide 6s ease-in-out infinite; }
 @media (max-width: 900px) { .states { row-gap: 84px; } .peek { height: 110px; left: 0; } .shot-wrap { padding-left: 44px; } }
 @media (max-width: 600px) {
-  .cmd { flex-wrap: wrap; padding: 12px; }
+  .cmd { padding: 8px 8px 8px 14px; }
   .cmd code, .mini code { white-space: normal; overflow-wrap: anywhere; }
-  .cmd .copy { width: 100%; justify-content: center; }
-  .mini { flex-wrap: wrap; }
-  .mini .copy { width: 100%; justify-content: center; }
   .sky-gull { width: 70px; } .sky-gull.g2 { width: 54px; top: 110px; }
   .who { height: 100px; top: -54px; }
   .states { margin-top: 80px; }
@@ -333,12 +337,12 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
 .last h2 { margin-bottom: 6px; font-size: clamp(20px, 2.4vw, 25px); }
 .last p { margin-bottom: 20px; font-size: 15px; }
 /* closing block: horizontal layout */
-.last { max-width: none; margin: 96px 0 0; display: grid; grid-template-columns: 230px 1fr auto; align-items: center; gap: 28px; padding: 26px 36px 26px 26px; text-align: left; }
+.last { max-width: none; margin: 96px 0 0; display: grid; grid-template-columns: 230px minmax(0, 1fr); align-items: center; gap: 36px; padding: 30px 40px 30px 30px; text-align: left; }
 .last-scene { width: 230px; height: 150px; margin: 0; }
 .last-text h2 { margin: 0 0 6px; font-size: clamp(20px, 2.2vw, 24px); text-wrap: balance; }
 .last-text p { margin: 0; font-size: 15px; }
 .last .ls-gull { right: 0; top: -4px; width: 58px; }
-.last .actions { gap: 10px; }
+.last .actions { justify-content: flex-start; gap: 10px; margin-top: 22px; }
 .last-action {
   display: grid;
   grid-template-columns: 34px 1fr 16px;
@@ -363,13 +367,9 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
 .last-action .issue-icon { justify-self: center; color: var(--main); }
 .last-action .arr { color: var(--muted); transition: transform 0.18s; }
 .last-action:hover .arr { transform: translateX(2px); }
-@media (max-width: 1100px) {
-  .last { grid-template-columns: 200px 1fr; }
-  .last .actions { grid-column: 1 / -1; }
-}
 @media (max-width: 900px) {
   .last { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 30px 22px; }
-  .last .actions { flex-direction: column; align-items: stretch; width: min(300px, 100%); }
+  .last .actions { flex-direction: column; align-items: stretch; width: min(300px, 100%); margin-inline: auto; }
 }
 /* animals beside the install steps, never over text */
 .step-dog { top: auto; bottom: 6px; right: -132px; width: 110px; }
@@ -435,9 +435,9 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
       <div class="actions">
         <div class="cmd">
           <code>brew install --cask savinqkr/tap/claytown</code>
-          <button class="copy" type="button" data-copy="brew install --cask savinqkr/tap/claytown">명령어 복사</button><span class="copy-feedback" role="status"></span>
+          <button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew install --cask savinqkr/tap/claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span>
         </div>
-        <a class="btn-ghost" id="zip-download" href="https://github.com/savinqkr/claytown-releases/releases/download/v0.3.2/Claytown-0.3.2-arm64-mac.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>ZIP 다운로드</a>
+        <a class="btn-ghost" id="zip-download" href="https://github.com/savinqkr/claytown-releases/releases/download/v0.5.0/Claytown-0.5.0-arm64-mac.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>ZIP 다운로드</a>
       </div>
       <ul class="meta">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Apple Silicon Mac · macOS 12 이상</li>
@@ -505,7 +505,7 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
       <div class="feature-text">
         <h2>작업 요청부터 커밋까지</h2>
         <ul>
-          <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"></path></svg></span><span><b>작업 맡기기</b>새 세션을 열고 에이전트에게 작업을 요청하세요.</span></li>
+          <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-8 0v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M19 8v6M22 11h-6"></path></svg></span><span><b>작업 맡기기</b>새 세션을 열고 에이전트에게 작업을 요청하세요. 내 Mac 대신 클라우드에서 일하게 할 수도 있어요.</span></li>
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span><b>질문과 권한 요청</b>에이전트의 질문에 답하거나 권한 요청을 승인 또는 거절할 수 있어요.</span></li>
           <li><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M3 12h6M15 12h6"></path></svg></span><span><b>변경 사항 검토</b>작업 보고서와 코드 변경 사항을 확인한 뒤 커밋하세요.<span class="keys">변경 사항 <kbd>⇧⌘D</kbd> · 파일 <kbd>⇧⌘F</kbd></span></span></li>
         </ul>
@@ -518,7 +518,7 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
     <h2>설치 가이드</h2>
     <p class="intro">Apple Silicon Mac과 macOS 12 이상이 필요해요. 시작하기 전에 Claude Code를 설치하고 로그인해 주세요.</p>
     <div class="steps">
-      <div class="step"><img loading="lazy" class="step-cat" src="images/cat.webp" alt="" aria-hidden="true"><b>Homebrew로 설치</b><p>터미널에서 아래 명령어를 실행하세요.</p><div class="mini"><code>brew install --cask savinqkr/tap/claytown</code><button class="copy" type="button" data-copy="brew install --cask savinqkr/tap/claytown">명령어 복사</button><span class="copy-feedback" role="status"></span></div></div>
+      <div class="step"><img loading="lazy" class="step-cat" src="images/cat.webp" alt="" aria-hidden="true"><b>Homebrew로 설치</b><p>터미널에서 아래 명령어를 실행하세요.</p><div class="mini"><code>brew install --cask savinqkr/tap/claytown</code><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew install --cask savinqkr/tap/claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div></div>
       <div class="step"><b>Claude Code 연결</b><p>Claytown을 열고 ‘연결하기’를 선택하세요. 연결은 앱 메뉴에서 언제든 해제할 수 있어요.</p></div>
       <div class="step"><img loading="lazy" class="step-dog" src="images/dog.webp" alt="" aria-hidden="true"><b>첫 세션 시작</b><p>프로젝트 폴더에서 <code>claude</code>를 실행하세요. 마을에 새 캐릭터가 나타나요.</p></div>
     </div>
@@ -533,12 +533,11 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
         <img loading="lazy" class="card-gulls" src="images/gulls.webp" alt="" aria-hidden="true">
         <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>업데이트</b>
         <p>새 버전이 나오면 앱에서 알려줘요. Homebrew로 설치했다면 아래 명령어를 차례로 실행하세요.</p>
-        <pre><code>brew update
-brew upgrade --cask claytown</code></pre>
-        <button class="copy" type="button" data-copy="brew update&#10;brew upgrade --cask claytown">명령어 복사</button><span class="copy-feedback" role="status"></span>
+        <div class="code"><pre><code>brew update
+brew upgrade --cask claytown</code></pre><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew update&#10;brew upgrade --cask claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div>
         <h3>삭제</h3>
         <p>Homebrew로 설치했다면 아래 명령어를 실행하세요.</p>
-        <pre><code>brew uninstall --cask claytown</code></pre>
+        <div class="code"><pre><code>brew uninstall --cask claytown</code></pre><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew uninstall --cask claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div>
       </div>
     </div>
   </section>
@@ -552,10 +551,10 @@ brew upgrade --cask claytown</code></pre>
       <div>
         <details><summary>어떤 Mac에서 사용할 수 있나요?</summary><p>Apple Silicon을 탑재한 Mac에서 사용할 수 있어요. macOS 12 이상이 필요해요. Intel Mac, Windows, Linux는 현재 지원하지 않아요.</p></details>
         <details><summary>Claude Code를 따로 설치해야 하나요?</summary><p>네. 터미널에서 시작한 세션을 Claytown에 표시하려면 Claude Code를 설치하고 로그인해야 해요.</p></details>
-        <details open><summary>Claytown이 코드나 대화 내용을 외부로 전송하나요?</summary><p>Claytown은 코드와 대화를 외부로 전송하지 않아요. 세션 연결은 기본적으로 내 Mac 안에서 처리하고, 에이전트 작업은 Claude Code가 수행해요. 명령줄에서 로컬 네트워크 접속을 켜면 같은 네트워크의 다른 기기에서도 세션을 볼 수 있어요.</p><p>Claytown은 업데이트를 확인하거나 Google Fonts에서 글꼴을 불러올 때 외부에 연결해요. 날씨 기능을 켜면 Open-Meteo에 대략적인 좌표를 보내 날씨 정보를 받아와요. 도시를 검색할 때는 검색어를 Open-Meteo에 보내요.</p></details>
+        <details><summary>Claytown이 코드나 대화 내용을 외부로 전송하나요?</summary><p>Claytown은 코드와 대화를 외부로 전송하지 않아요. 세션 연결은 기본적으로 내 Mac 안에서 처리하고, 에이전트 작업은 Claude Code가 수행해요. 명령줄에서 로컬 네트워크 접속을 켜면 같은 네트워크의 다른 기기에서도 세션을 볼 수 있어요.</p><p>Claytown은 업데이트를 확인하거나 Google Fonts에서 글꼴을 불러올 때 외부에 연결해요. 날씨 기능을 켜면 Open-Meteo에 대략적인 좌표를 보내 날씨 정보를 받아와요. 도시를 검색할 때는 검색어를 Open-Meteo에 보내요.</p></details>
       </div>
       <div>
-        <details open><summary>연결하면 Claude Code 설정이 어떻게 바뀌나요?</summary><p>기존 설정을 백업한 뒤 <code>~/.claude/settings.json</code>에 세션 상태를 전달하는 훅을 추가해요. 훅에는 짧은 실행 시간 제한이 있어요. 훅에서 오류가 발생하거나 Claytown을 종료해도 Claude Code는 계속 사용할 수 있어요.</p></details>
+        <details><summary>연결하면 Claude Code 설정이 어떻게 바뀌나요?</summary><p>기존 설정을 백업한 뒤 <code>~/.claude/settings.json</code>에 세션 상태를 전달하는 훅을 추가해요. 훅에는 짧은 실행 시간 제한이 있어요. 훅에서 오류가 발생하거나 Claytown을 종료해도 Claude Code는 계속 사용할 수 있어요.</p></details>
         <details><summary>처음 열 때 보안 경고가 뜨는 이유는 뭔가요?</summary><p>Claytown은 Apple 개발자 서명 없이 배포돼요. ZIP 파일로 설치하면 처음 열 때 macOS에서 보안 경고가 표시될 수 있어요. 여는 방법은 <a href="#install-security">설치 가이드</a>에서 확인하세요.</p></details>
         <details><summary>다운로드 용량이 약&nbsp;299MB인 이유는 뭔가요?</summary><p>마을에서 새 에이전트를 시작할 때 사용하는 Claude Code 실행 파일이 포함돼 있어요.</p></details>
       </div>
@@ -567,12 +566,12 @@ brew upgrade --cask claytown</code></pre>
       <div class="last-scene" aria-hidden="true"><img loading="lazy" class="ls-home" src="images/home.webp" alt=""><img loading="lazy" class="ls-me" src="images/char-blue.webp" alt=""><img loading="lazy" class="ls-dog" src="images/dog.webp" alt=""><img loading="lazy" class="ls-gull" src="images/gull.webp" alt=""></div>
       <div class="last-text">
         <h2>피드백과 후원</h2>
-        <p>불편한 점이나 아이디어가 있다면 알려주세요.</p>
-      </div>
-      <div class="actions">
-        <a class="last-action" href="https://github.com/savinqkr/claytown-releases/issues"><svg class="issue-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg><b>GitHub 이슈</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="last-action" href="mailto:savinqkr@gmail.com"><img loading="lazy" src="images/mail.webp" alt=""><b>문의 메일</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-        <a class="last-action" href="https://buymeacoffee.com/savinqkr" target="_blank" rel="noopener"><img loading="lazy" src="images/coffee.webp" alt=""><b>Buy Me a Coffee</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        <p>불편한 점이나 아이디어가 있다면 언제든지 알려주세요 : )</p>
+        <div class="actions">
+          <a class="last-action" href="https://github.com/savinqkr/claytown-releases/issues"><svg class="issue-icon" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4M12 16h.01"></path></svg><b>GitHub 이슈</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="last-action" href="mailto:savinqkr@gmail.com"><img loading="lazy" src="images/mail.webp" alt=""><b>문의 메일</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+          <a class="last-action" href="https://buymeacoffee.com/savinqkr" target="_blank" rel="noopener"><img loading="lazy" src="images/coffee.webp" alt=""><b>Buy Me a Coffee</b><svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+        </div>
       </div>
     </div>
   </div>
@@ -587,24 +586,27 @@ brew upgrade --cask claytown</code></pre>
 </footer>
 
 <script>
-  // Copy buttons.
+  // Copy buttons: the icon turns into a check for a moment.
   for (const button of document.querySelectorAll('.copy')) {
     const feedback = button.nextElementSibling;
-    const label = button.textContent;
+    const label = button.getAttribute('aria-label');
     let reset;
     button.addEventListener('click', async () => {
       clearTimeout(reset);
-      button.textContent = label;
       feedback.textContent = '';
+      feedback.classList.remove('is-quiet');
       try {
         await navigator.clipboard.writeText(button.dataset.copy);
-        button.textContent = '복사 완료';
+        button.classList.add('is-done');
+        button.setAttribute('aria-label', '복사 완료');
+        feedback.classList.add('is-quiet');
+        feedback.textContent = '복사했어요.';
       } catch {
         feedback.textContent = '명령어를 선택해 복사해 주세요.';
       }
-      clearTimeout(reset);
       reset = setTimeout(() => {
-        button.textContent = label;
+        button.classList.remove('is-done');
+        button.setAttribute('aria-label', label);
         feedback.textContent = '';
       }, 1600);
     });
