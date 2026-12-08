@@ -114,6 +114,7 @@ h1 em::after { content: ''; position: absolute; left: -1%; right: -1%; bottom: 0
 .cmd code { flex: 1; min-width: 0; overflow-x: auto; font-size: 14.5px; text-align: left; white-space: nowrap; scrollbar-width: none; }
 .cmd code::-webkit-scrollbar { display: none; }
 .cmd code::before { content: '$ '; color: #8E88D4; }
+.cmd.is-win code::before { content: 'PS> '; }
 .copy { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,0.08); color: var(--code-ink); cursor: pointer; transition: background 0.15s, color 0.15s; }
 .copy:hover { background: rgba(255,255,255,0.18); color: #fff; }
 .copy:focus-visible { outline: 2px solid #8E88D4; outline-offset: 2px; }
@@ -196,6 +197,9 @@ kbd { padding: 1px 7px; border: 1px solid var(--border); border-bottom-width: 2p
 
 .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; text-align: left; }
 .card { padding: 24px; border-radius: 24px; background: var(--soft); }
+.card { min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card .code + p { margin-top: 10px; }
 .card > b { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 17px; }
 .card > b svg { color: var(--main); }
 .card p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -429,18 +433,19 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
     <div class="wrap hero">
       <img class="sky-gull g1" src="images/gull.webp" alt="" aria-hidden="true">
       <img class="sky-gull g2" src="images/gull.webp" alt="" aria-hidden="true">
-      <div><span class="tag"><span class="new">무료</span>macOS 앱<span id="version"> · v0.5.2</span></span></div>
+      <div><span class="tag"><span class="new">무료</span>macOS · Windows 앱<span id="version"> · v0.6.0</span></span></div>
       <h1>Claude Code 세션이 모이는 <em>작은 마을</em></h1>
       <p class="lead">여러 터미널에서 시작한 세션이 캐릭터로 나타나요. 작업 중인 세션과 내 답을 기다리는 세션을 한 화면에서 확인하세요.</p>
       <div class="actions">
-        <div class="cmd">
+        <div class="cmd" id="hero-cmd">
           <code>brew install --cask savinqkr/tap/claytown</code>
           <button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew install --cask savinqkr/tap/claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span>
         </div>
-        <a class="btn-ghost" id="zip-download" href="https://github.com/savinqkr/claytown-releases/releases/download/v0.5.2/Claytown-0.5.2-arm64-mac.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>ZIP 다운로드</a>
+        <a class="btn-ghost" id="zip-download" href="https://github.com/savinqkr/claytown-releases/releases/download/v0.6.0/Claytown-0.6.0-arm64-mac.zip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg><span id="download-label">ZIP 다운로드</span></a>
       </div>
       <ul class="meta">
         <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Apple Silicon Mac · macOS 12 이상</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>Windows 10 · 11 (x64)</li>
       </ul>
 
       <div class="diorama" aria-hidden="true">
@@ -516,13 +521,20 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
 
   <section class="wrap center" id="install">
     <h2>설치 가이드</h2>
-    <p class="intro">Apple Silicon Mac과 macOS 12 이상이 필요해요. 시작하기 전에 Claude Code를 설치하고 로그인해 주세요.</p>
+    <p class="intro">Apple Silicon Mac(macOS 12 이상) 또는 Windows 10 · 11(x64)에서 쓸 수 있어요. 시작하기 전에 Claude Code를 설치하고 로그인해 주세요.</p>
     <div class="steps">
-      <div class="step"><img loading="lazy" class="step-cat" src="images/cat.webp" alt="" aria-hidden="true"><b>Homebrew로 설치</b><p>터미널에서 아래 명령어를 실행하세요.</p><div class="mini"><code>brew install --cask savinqkr/tap/claytown</code><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew install --cask savinqkr/tap/claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div></div>
+      <div class="step"><img loading="lazy" class="step-cat" src="images/cat.webp" alt="" aria-hidden="true"><b>설치</b><p>Mac은 터미널에서 아래 명령어를 실행하세요. Windows는 아래 <a href="#install-windows">Windows에 설치</a>를 보세요.</p><div class="mini"><code>brew install --cask savinqkr/tap/claytown</code><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew install --cask savinqkr/tap/claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div></div>
       <div class="step"><b>Claude Code 연결</b><p>Claytown을 열고 ‘연결하기’를 선택하세요. 연결은 앱 메뉴에서 언제든 해제할 수 있어요.</p></div>
       <div class="step"><img loading="lazy" class="step-dog" src="images/dog.webp" alt="" aria-hidden="true"><b>첫 세션 시작</b><p>프로젝트 폴더에서 <code>claude</code>를 실행하세요. 마을에 새 캐릭터가 나타나요.</p></div>
     </div>
     <div class="cards">
+      <div class="card wide" id="install-windows">
+        <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM12.5 4.2L21 3v8.5h-8.5zM3 12.5h7.5v7L3 18.5zM12.5 12.5H21V21l-8.5-1.2z"></path></svg>Windows에 설치</b>
+        <p>PowerShell(시작 메뉴에서 ‘PowerShell’)에 아래 명령어를 붙여 넣으세요. 최신 버전을 받아 관리자 권한 없이 설치하고 Claytown을 열어 줘요.</p>
+        <div class="code"><pre><code>irm https://raw.githubusercontent.com/savinqkr/claytown-releases/main/install.ps1 | iex</code></pre><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="irm https://raw.githubusercontent.com/savinqkr/claytown-releases/main/install.ps1 | iex"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div>
+        <p>설치 파일로 설치하려면 <a href="https://github.com/savinqkr/claytown-releases/releases/latest">GitHub 릴리스</a>에서 <code>Claytown-Setup-버전-x64.exe</code>를 받아 실행하세요. 처음 실행할 때 ‘Windows의 PC 보호’ 창이 뜨면 추가 정보 → 실행을 선택하세요.</p>
+        <p>창을 닫아도 작업 표시줄 알림 영역에 남아 마을을 지켜요. 끄려면 아이콘을 오른쪽 클릭 → Claytown 종료.</p>
+      </div>
       <div class="card">
         <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"></path></svg>ZIP 파일로 설치</b>
         <p><a href="https://github.com/savinqkr/claytown-releases/releases/latest">GitHub 릴리스</a>에서 ZIP 파일을 다운로드하세요. 압축을 풀고 <code>Claytown.app</code>을 응용 프로그램 폴더로 옮기세요.</p>
@@ -532,11 +544,11 @@ p, li, .feature li > span:last-child, details p { text-wrap: pretty; }
       <div class="card">
         <img loading="lazy" class="card-gulls" src="images/gulls.webp" alt="" aria-hidden="true">
         <b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg>업데이트</b>
-        <p>새 버전이 나오면 앱에서 알려줘요. Homebrew로 설치했다면 아래 명령어를 차례로 실행하세요.</p>
+        <p>새 버전이 나오면 앱에서 알려줘요. Homebrew로 설치했다면 아래 명령어를 차례로 실행하세요. Windows는 설치할 때의 PowerShell 명령어를 다시 실행하면 돼요.</p>
         <div class="code"><pre><code>brew update
 brew upgrade --cask claytown</code></pre><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew update&#10;brew upgrade --cask claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div>
         <h3>삭제</h3>
-        <p>Homebrew로 설치했다면 아래 명령어를 실행하세요.</p>
+        <p>Homebrew로 설치했다면 아래 명령어를 실행하세요. Windows는 설정 → 앱 → 설치된 앱 → Claytown → 제거.</p>
         <div class="code"><pre><code>brew uninstall --cask claytown</code></pre><button class="copy" type="button" aria-label="명령어 복사" title="명령어 복사" data-copy="brew uninstall --cask claytown"><svg class="i-copy" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><svg class="i-done" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></button><span class="copy-feedback" role="status"></span></div>
       </div>
     </div>
@@ -549,13 +561,13 @@ brew upgrade --cask claytown</code></pre><button class="copy" type="button" aria
     </div>
     <div class="faq">
       <div>
-        <details><summary>어떤 Mac에서 사용할 수 있나요?</summary><p>Apple Silicon을 탑재한 Mac에서 사용할 수 있어요. macOS 12 이상이 필요해요. Intel Mac, Windows, Linux는 현재 지원하지 않아요.</p></details>
+        <details><summary>어떤 컴퓨터에서 사용할 수 있나요?</summary><p>Apple Silicon을 탑재한 Mac(macOS 12 이상)과 Windows 10 · 11(x64)에서 사용할 수 있어요. 기능은 같아요. Intel Mac과 Linux는 현재 지원하지 않아요.</p></details>
         <details><summary>Claude Code를 따로 설치해야 하나요?</summary><p>네. 터미널에서 시작한 세션을 Claytown에 표시하려면 Claude Code를 설치하고 로그인해야 해요.</p></details>
         <details><summary>Claytown이 코드나 대화 내용을 외부로 전송하나요?</summary><p>Claytown은 코드와 대화를 외부로 전송하지 않아요. 세션 연결은 기본적으로 내 Mac 안에서 처리하고, 에이전트 작업은 Claude Code가 수행해요. 명령줄에서 로컬 네트워크 접속을 켜면 같은 네트워크의 다른 기기에서도 세션을 볼 수 있어요.</p><p>Claytown은 업데이트를 확인하거나 Google Fonts에서 글꼴을 불러올 때 외부에 연결해요. 날씨 기능을 켜면 Open-Meteo에 대략적인 좌표를 보내 날씨 정보를 받아와요. 도시를 검색할 때는 검색어를 Open-Meteo에 보내요.</p></details>
       </div>
       <div>
-        <details><summary>연결하면 Claude Code 설정이 어떻게 바뀌나요?</summary><p>기존 설정을 백업한 뒤 <code>~/.claude/settings.json</code>에 세션 상태를 전달하는 훅을 추가해요. 훅에는 짧은 실행 시간 제한이 있어요. 훅에서 오류가 발생하거나 Claytown을 종료해도 Claude Code는 계속 사용할 수 있어요.</p></details>
-        <details><summary>처음 열 때 보안 경고가 뜨는 이유는 뭔가요?</summary><p>Claytown은 Apple 개발자 서명 없이 배포돼요. ZIP 파일로 설치하면 처음 열 때 macOS에서 보안 경고가 표시될 수 있어요. 여는 방법은 <a href="#install-security">설치 가이드</a>에서 확인하세요.</p></details>
+        <details><summary>연결하면 Claude Code 설정이 어떻게 바뀌나요?</summary><p>기존 설정을 백업한 뒤 <code>~/.claude/settings.json</code>(Windows는 <code>%USERPROFILE%\.claude\settings.json</code>)에 세션 상태를 전달하는 훅을 추가해요. 훅에는 짧은 실행 시간 제한이 있어요. 훅에서 오류가 발생하거나 Claytown을 종료해도 Claude Code는 계속 사용할 수 있어요.</p></details>
+        <details><summary>처음 열 때 보안 경고가 뜨는 이유는 뭔가요?</summary><p>Claytown은 Apple · Microsoft 개발자 서명 없이 배포돼요. ZIP 파일로 설치하면 처음 열 때 macOS에서, 설치 파일을 직접 받아 실행하면 Windows에서 보안 경고가 표시될 수 있어요. 여는 방법은 <a href="#install-security">Mac</a> · <a href="#install-windows">Windows</a> 설치 가이드에서 확인하세요.</p></details>
         <details><summary>다운로드 용량이 약&nbsp;299MB인 이유는 뭔가요?</summary><p>마을에서 새 에이전트를 시작할 때 사용하는 Claude Code 실행 파일이 포함돼 있어요.</p></details>
       </div>
     </div>
@@ -611,13 +623,27 @@ brew upgrade --cask claytown</code></pre><button class="copy" type="button" aria
       }, 1600);
     });
   }
+  // On Windows the first thing shown is the Windows install: the PowerShell line and the installer.
+  const windows = /Windows/i.test(navigator.userAgent);
+  if (windows) {
+    const hero = document.getElementById('hero-cmd');
+    hero.classList.add('is-win');
+    hero.querySelector('code').textContent = 'irm https://raw.githubusercontent.com/savinqkr/claytown-releases/main/install.ps1 | iex';
+    hero.querySelector('.copy').dataset.copy = 'irm https://raw.githubusercontent.com/savinqkr/claytown-releases/main/install.ps1 | iex';
+    const link = document.getElementById('zip-download');
+    link.href = 'https://github.com/savinqkr/claytown-releases/releases/download/v0.6.0/Claytown-Setup-0.6.0-x64.exe';
+    document.getElementById('download-label').textContent = '설치 파일 다운로드';
+  }
   // The newest version, read from the releases; the page works without it.
   fetch('https://api.github.com/repos/savinqkr/claytown-releases/releases/latest')
     .then((res) => (res.ok ? res.json() : null))
     .then((latest) => {
       const tag = String(latest?.tag_name || '');
       const zip = latest?.assets?.find(({ name }) => /^Claytown-[\d.]+-arm64-mac\.zip$/.test(name));
-      if (zip) document.getElementById('zip-download').href = zip.browser_download_url;
+      const exe = latest?.assets?.find(({ name }) => /^Claytown-Setup-[\d.]+-x64\.exe$/.test(name));
+      const link = document.getElementById('zip-download');
+      if (windows && exe) link.href = exe.browser_download_url;
+      else if (!windows && zip) link.href = zip.browser_download_url;
       if (/^v\d+(\.\d+){1,2}$/.test(tag)) document.getElementById('version').textContent = ` · ${tag}`;
     })
     .catch(() => {});
