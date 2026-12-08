@@ -13,6 +13,7 @@
 <p align="center">
   <a href="https://github.com/savinqkr/claytown-releases/releases/latest"><img src="https://img.shields.io/github/v/release/savinqkr/claytown-releases?label=%EC%B5%9C%EC%8B%A0%20%EB%B2%84%EC%A0%84&color=6660A9" alt="최신 버전"></a>
   <img src="https://img.shields.io/badge/macOS%2012%2B-Apple%20%EC%8B%A4%EB%A6%AC%EC%BD%98-454083" alt="macOS 12 이상, Apple 실리콘">
+  <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011%20(x64)-454083" alt="Windows 10 · 11, x64">
   <img src="https://img.shields.io/badge/%EB%AC%B4%EB%A3%8C-%EB%82%B4%20%EC%BB%B4%ED%93%A8%ED%84%B0%20%EC%95%88%EC%97%90%EC%84%9C%EB%A7%8C-3F7D69" alt="무료, 내 컴퓨터 안에서만 동작">
 </p>
 
@@ -34,13 +35,24 @@
 
 ## 설치
 
+**Mac** (터미널):
+
 ```bash
 brew install --cask savinqkr/tap/claytown
 ```
 
+**Windows** (PowerShell):
+
+```powershell
+irm https://raw.githubusercontent.com/savinqkr/claytown-releases/main/install.ps1 | iex
+```
+
+최신 버전을 받아 관리자 권한 없이 설치하고 Claytown을 열어 줘요. 업데이트할 때도 같은 명령을 다시 실행하면 돼요.
+
 - Homebrew 없이 설치하려면 [내려받기 페이지](https://github.com/savinqkr/claytown-releases/releases/latest)에서 zip을 받아 `Claytown.app`을 `응용 프로그램` 폴더에 넣어 주세요.
 - 서명이 없는 앱이라 처음 열 때 macOS가 막을 수 있어요. 그때는 시스템 설정 → 개인정보 보호 및 보안 → **그래도 열기**.
-- 필요한 것: Apple 실리콘 Mac, macOS 12 이상. 실제 에이전트를 보려면 [Claude Code](https://claude.com/claude-code)를 따로 설치하고 로그인해 두세요.
+- Windows에서 설치 파일로 설치하려면 [내려받기 페이지](https://github.com/savinqkr/claytown-releases/releases/latest)에서 `Claytown-Setup-<버전>-x64.exe`를 받아 실행하세요. 처음 실행할 때 ‘Windows의 PC 보호’ 창이 뜨면 **추가 정보 → 실행**.
+- 필요한 것: Apple 실리콘 Mac(macOS 12 이상) 또는 Windows 10 · 11(x64). 실제 에이전트를 보려면 [Claude Code](https://claude.com/claude-code)를 따로 설치하고 로그인해 두세요.
 
 ## 누가 뭘 하는지 한눈에
 
@@ -152,15 +164,15 @@ Claude Code 설정 파일(<code>~/.claude/settings.json</code>)에 hooks를 추�
 </details>
 
 <details>
-<summary><b>Intel Mac, Windows, Linux에서도 되나요?</b></summary>
+<summary><b>Windows, Intel Mac, Linux에서도 되나요?</b></summary>
 <br>
-아직은 Apple 실리콘 Mac만 지원해요.
+Windows 10 · 11(x64)은 v0.6.0부터 지원해요. 기능은 Mac과 같아요. Intel Mac과 Linux는 아직 지원하지 않아요.
 </details>
 
 <details>
 <summary><b>왜 처음 열 때 macOS가 경고하나요?</b></summary>
 <br>
-유료 Apple 개발자 서명 없이 배포하는 앱이라서 그래요. Homebrew로 설치하면 바로 열리고, zip으로 받았다면 시스템 설정 → 개인정보 보호 및 보안에서 <b>그래도 열기</b>를 한 번 눌러 주세요.
+유료 Apple 개발자 서명 없이 배포하는 앱이라서 그래요. Homebrew로 설치하면 바로 열리고, zip으로 받았다면 시스템 설정 → 개인정보 보호 및 보안에서 <b>그래도 열기</b>를 한 번 눌러 주세요. Windows도 서명이 없어서, 설치 파일을 직접 받아 실행하면 ‘Windows의 PC 보호’ 창이 뜰 수 있어요. <b>추가 정보 → 실행</b>을 눌러 주세요(PowerShell 명령으로 설치하면 뜨지 않아요).
 </details>
 
 <details>
